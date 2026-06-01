@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zomato AI Recommendations</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body id="body">
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <span class="back-btn" id="back-btn" style="display:none;" onclick="location.reload()">←</span>
+      <div class="logo">Zomato</div>
+    </div>
+    <div class="nav-right">
+      <div class="ai-powered-pill">✨ AI Powered</div>
+      <div class="user-avatar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO / FORM VIEW -->
+    <div id="home-view">
+      <header class="hero">
+        <h1>Find the perfect place to eat<br>tonight</h1>
+        <p>Filter restaurants your way and let AI explain the best matches.</p>
+      </header>
+
+      <div class="form-card">
+        <form id="rec-form">
+          <div class="form-grid">
+            <!-- Left Column -->
+            <div class="col">
+              <div class="form-group">
+                <label>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  Location
+                </label>
+                <div class="input-with-icon">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="location" value="Indiranagar" list="locations-list">
+                  <datalist id="locations-list"></datalist>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+                  Budget
+                </label>
+                <div class="budget-segmented">
+                  <input type="radio" name="budget" id="b-low" value="low">
+                  <label for="b-low">₹ Low</label>
+                  <input type="radio" name="budget" id="b-med" value="medium" checked>
+                  <label for="b-med">₹₹ Medium</label>
+                  <input type="radio" name="budget" id="b-high" value="high">
+                  <label for="b-high">₹₹₹ High</label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+                  Cuisine
+                </label>
+                <div class="cuisine-pills">
+                  <span class="pill">Italian</span>
+                  <span class="pill active">Chinese</span>
+                  <span class="pill">Biryani</span>
+                  <span class="pill">North Indian</span>
+                  <span class="pill" id="add-cuisine-btn" style="color:var(--text-muted); font-weight:700;">+</span>
+                </div>
+                <!-- hidden input to store selected cuisines -->
+                <input type="hidden" id="cuisines" value="Chinese">
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col">
+              <div class="form-group">
+                <label class="flex-between">
+                  <span style="display:flex; align-items:center; gap:0.5rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Min Rating
+                  </span>
+                  <span id="rating-val" class="text-red font-bold">4.0+</span>
+                </label>
+                <input type="range" id="min-rating" min="3.0" max="5.0" step="0.1" value="4.0" class="red-slider">
+                <div class="range-labels">
+                  <span>Any</span><span>5.0</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7"></path><path d="M4 10V3"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M20 21v-5"></path><path d="M20 12V3"></path><path d="M1 14h6"></path><path d="M9 8h6"></path><path d="M17 16h6"></path></svg>
+                  Additional Preferences
+                </label>
+                <textarea id="additional" placeholder="e.g. 'family-friendly', 'outdoor seating', 'live music'"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                  Results Count
+                </label>
+                <select id="top-k">
+                  <option value="5">Top 5 matches</option>
+                  <option value="3">Top 3 matches</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" id="submit-btn" class="btn-primary full-width mt-2">
+            Get Recommendations →
+          </button>
+        </form>
+      </div>
+      
+      <div class="empty-state-placeholder">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f0e6e6" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+        <p>Set your preferences and we'll find the best spots for you.</p>
+      </div>
+    </div>
+
+    <!-- RESULTS VIEW (Dark Mode) -->
+    <div id="results-view" style="display:none;">
+      <div class="summary-banner">
+        <div class="summary-icon"></div>
+        <div id="summary-text" class="summary-text">Five strong Italian options in Indiranagar within a medium budget.</div>
+      </div>
+      
+      <div id="results-list" class="results-list">
+        <!-- Cards rendered via JS -->
+      </div>
+      
+      <div class="search-details-accordion">
+        Search details <span style="float:right">▼</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
