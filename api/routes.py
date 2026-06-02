@@ -19,6 +19,7 @@ from api.schemas import (
     ReadyResponse,
     RecommendationRequest,
     RecommendationResponseOut,
+    WelcomeResponse,
 )
 from services.llm import LLMConfigurationError, LLMError
 from services.recommender import NoMatchingRestaurantsError
@@ -27,6 +28,17 @@ from services.validation import PreferenceValidationError
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
+
+
+@router.get("/", response_model=WelcomeResponse, tags=["general"])
+async def root() -> WelcomeResponse:
+    """Welcome endpoint — lists key API entry points."""
+    return WelcomeResponse(
+        message="Zomato AI Restaurant Recommendations API",
+        docs="/docs",
+        health="/health",
+        ready="/ready",
+    )
 
 
 @router.get("/health", response_model=HealthResponse, tags=["health"])

@@ -50,6 +50,13 @@ class ErrorResponse(BaseModel):
     field: str | None = None
 
 
+class WelcomeResponse(BaseModel):
+    message: str
+    docs: str
+    health: str
+    ready: str
+
+
 class HealthResponse(BaseModel):
     status: str = "ok"
 
