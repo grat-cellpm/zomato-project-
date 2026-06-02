@@ -29,6 +29,17 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
+@router.get("/", tags=["root"])
+async def root():
+    """Root endpoint — API is running."""
+    return {
+        "message": "Zomato AI Restaurant Recommendations API",
+        "docs": "/docs",
+        "health": "/health",
+        "ready": "/ready",
+    }
+
+
 @router.get("/health", response_model=HealthResponse, tags=["health"])
 async def health() -> HealthResponse:
     """Liveness probe — process is running."""
@@ -163,3 +174,4 @@ def _service_unavailable(detail: str):
     from fastapi import HTTPException
 
     return HTTPException(status_code=503, detail={"detail": detail})
+
